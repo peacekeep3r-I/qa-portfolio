@@ -13,3 +13,18 @@ def test_agregar_al_carrito(page: Page):
     login(page)
     page.click("#add-to-cart-sauce-labs-backpack")
     expect(page.locator(".shopping_cart_badge")).to_have_text("1")
+
+#TEST-004 - Ordenar productos por precio de menor a mayor.
+def test_ordenar_por_precio(page: Page):
+    login(page)
+    page.select_option(".product_sort_container", "lohi")
+    primer_precio = page.locator(".inventory_item_price").first.inner_text()
+    assert primer_precio == "$7.99"
+
+#TEST-005 - Quitar productos del carrito.
+def test_quitar_del_carrito(page: Page):
+    login(page)
+    page.click("#add-to-cart-sauce-labs-backpack")
+    page.click(".shopping_cart_link")
+    page.click("#remove-sauce-labs-backpack")
+    expect(page.locator(".shopping_cart_badge")).to_have_count(0)
